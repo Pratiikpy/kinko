@@ -41,7 +41,7 @@ Built for the [Midnight Buildathon](https://app.akindo.io/) on Midnight's Night 
 | **Networks** | Midnight preprod, Ethereum Sepolia, Sig Network's testnet MPC. Nothing is on a mainnet. |
 | **Contracts** | Five Compact contracts live on preprod: the vault (adapted from Sig's examples, with public mint and burn counters added) and Kinko's own `kinko_pay` (14 circuits), `kinko_tags` (4), `kinko_gift` (4) and `kinko_disclosure` (5). |
 | **Live evidence** | All 12 end-to-end flows pass on preprod, each checked on both chains, not just on screen. |
-| **Tests** | 2,425 unit, simulator and integration tests passing, plus 114 browser tests with a mocked chain. Every `assert` in the three payment contracts (`kinko_pay`, `kinko_tags`, `kinko_gift`) is tripped by a test. |
+| **Tests** | 2,425 unit, simulator and integration tests passing, plus 118 browser tests with a mocked chain. Every `assert` in the three payment contracts (`kinko_pay`, `kinko_tags`, `kinko_gift`) is tripped by a test. |
 | **Reviews** | The pay contract was reviewed repeatedly by separate AI agents (read-only). Every defect they found is fixed and covered by a test, and for the later fixes the test was checked to fail when the fix is removed. Not a human audit. |
 | **Licence** | Apache-2.0, including all Compact code. |
 
