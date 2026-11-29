@@ -31,7 +31,7 @@ Two things usually go wrong with money held on someone else's books. Either it i
 
 Built for the [Midnight Buildathon](https://app.akindo.io/) on Midnight's Night Mode: the vault is a Midnight contract that controls an Ethereum account through Sig Network's MPC. **Experimental software on test networks, not audited by a human, not for funds you cannot afford to lose.**
 
-**Contents:** [At a glance](#at-a-glance) · [How judges can test it](#how-judges-can-test-it) · [What it looks like](#what-it-looks-like) · [What works today](#what-works-today) · [Midnight integration](#midnight-integration) · [How it works](#how-it-works) · [Reviews](#reviews-what-independent-reviewers-found-and-what-changed) · [Alternatives](#alternatives-and-what-kinko-adds) · [Who pays](#who-it-is-for-and-who-pays) · [Tests](#tests-and-evidence) · [Limits](#limits-stated-plainly) · [Privacy review with Tell](#privacy-review-with-tell) · [Repository](#repository) · [Run it locally](#run-it-locally) · [Run it on preprod](#run-it-on-preprod) · [Roadmap](#roadmap) · [Credits](#credits) · [Licence](#licence)
+**Contents:** [At a glance](#at-a-glance) · [How judges can test it](#how-judges-can-test-it) · [What it looks like](#what-it-looks-like) · [What works today](#what-works-today) · [Midnight integration](#midnight-integration) · [How it works](#how-it-works) · [Reviews](#reviews-what-independent-reviewers-found-and-what-changed) · [Alternatives](#alternatives-and-what-kinko-adds) · [Who pays](#who-it-is-for-and-who-pays) · [Tests](#tests-and-evidence) · [Limits](#limits-stated-plainly) · [Privacy review with Tell](#privacy-review-with-tell) · [Repository](#repository) · [Run it locally](#run-it-locally) · [Run it on preprod](#run-it-on-preprod) · [Roadmap](#roadmap) · [Licence](#licence)
 
 ## At a glance
 
@@ -428,23 +428,6 @@ Put TLS in front of it and of the backend, relayer, sponsor, snapshot service an
 | Tell in continuous integration | The privacy review is run by hand today |
 | Midnight's `fast-sync` for wallet start-up | The first sync of a fresh wallet is the slowest step |
 
-## Credits
-
-Kinko is built on other people's work, used under their licences or with their owners' permission.
-
-| Source | What Kinko uses |
-|---|---|
-| [Sig Network, midnight-examples](https://github.com/sig-net/midnight-examples) (MIT) | The ERC20 vault contract and its deploy, relayer-facing and test tooling, the shared Midnight plumbing in `packages/`, the local stack, and the workspace layout. The vault comes from its 0.26 line (stable ledger-9, the split Signet signer and responder), with Kinko's supply counters added. Night Mode itself: `@sig-net/midnight`, `@sig-net/midnight-signer`, `@sig-net/midnight-contract-deploy`, including its wallet cache. |
-| [NullPay](https://github.com/geekofdhruv/NullPay) by Dhruv | The product Kinko's payments layer is modelled on: invoices and their lifecycle, receipts, batch pay, gift cards, the PIN card, hosted checkout, the merchant dashboard, the SDK, CLI, MCP server and bot, and the interface design. Used with the author's permission. |
-| Mask | The earlier port of NullPay's contracts to Compact that Kinko's payment contracts started from. |
-| [Stock & Foil](https://gitlab.com/RaYYeR220/stock-and-foil) (Apache-2.0) | The disclosure design: records sealed in-circuit to an examiner key, two-of-three keyholder approval, case-scoped shares and the disclosure log. The fee sponsor in `services/sponsor` (policy, service, HTTP server and their tests) is adapted from its sponsor, modified for Kinko's contracts, wire format and wallet. |
-| [Midnight examples: private-party](https://github.com/midnightntwrk/midnight-examples) (Apache-2.0) | The DUST sponsorship pattern the card wallet and sponsor follow: the user binds a transaction balancing only its own value, and the sponsor balances DUST alone. |
-| [NightKit](https://nightkit.1am.xyz) by 1AM | Wallet connection for Midnight wallets and Ethereum sign-in, and fee sponsorship for its accounts. |
-| [Tell](https://github.com/RohanGlitched/tell) (Apache-2.0) by Rohan Borade | A privacy leak scanner for Compact contracts, run on Kinko's contracts as an independent check; no code taken. Its approach (grade each circuit by what it reveals, keep a policy of declared intent) is also why `contracts/kinko-pay/tell.json` exists. |
-| [Midnight](https://github.com/midnightntwrk) | Compact, midnight-js, the wallet SDK and the DApp Connector API, and the example applications studied for browser wiring. |
-
-Studied for ideas, with no code taken: the READMEs of two earlier Buildathon winners, [Tell](https://github.com/RohanGlitched/tell) and [PollPower's contracts](https://github.com/PollPower/contracts) (both Apache-2.0), for how a submission shows live addresses, honest limits and audit findings; zk.money (Aztec), USDCx (Aleo), Railgun's Private Proofs of Innocence, Chainlink Proof of Reserve, exchange proof-of-reserve pages, and the wallet birthday that Zcash and Bitcoin light wallets use to skip the history from before a wallet existed, which the card's birth and `services/snapshots` carry over to Midnight's shielded tree.
-
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE). Third-party code and its licences are listed in [NOTICE.md](NOTICE.md).
