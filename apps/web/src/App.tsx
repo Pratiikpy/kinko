@@ -16,6 +16,7 @@ const Docs = lazy(() => import("./pages/Docs.tsx"));
 const Developer = lazy(() => import("./pages/Developer.tsx"));
 const Vision = lazy(() => import("./pages/Vision.tsx"));
 const Privacy = lazy(() => import("./pages/Privacy.tsx"));
+const Brand = lazy(() => import("./pages/Brand.tsx"));
 const Walkthrough = lazy(() => import("./pages/Walkthrough.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
@@ -64,6 +65,7 @@ const TITLES: [RegExp, string][] = [
   [/^\/developer/, "Developers · Kinko"],
   [/^\/vision/, "Vision · Kinko"],
   [/^\/privacy/, "Privacy and limits · Kinko"],
+  [/^\/brand/, "Brand kit · Kinko"],
   [/^\/walkthrough/, "Guided tour · Kinko"],
   [/^\/app\/add/, "Add dollars · Kinko"],
   [/^\/app\/withdraw/, "Withdraw · Kinko"],
@@ -177,6 +179,14 @@ export function App() {
               element={
                 <Page>
                   <Privacy />
+                </Page>
+              }
+            />
+            <Route
+              path="/brand"
+              element={
+                <Page>
+                  <Brand />
                 </Page>
               }
             />

@@ -437,6 +437,9 @@ export function Footer() {
           <Link className="flex min-h-11 items-center text-ink-2 hover:text-ink" to="/privacy">
             Privacy and limits
           </Link>
+          <Link className="flex min-h-11 items-center text-ink-2 hover:text-ink" to="/brand">
+            Brand kit
+          </Link>
           <a
             className="flex min-h-11 items-center text-ink-2 hover:text-ink"
             href={SOURCE_URL}

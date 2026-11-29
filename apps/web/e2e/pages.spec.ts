@@ -17,6 +17,7 @@ const PUBLIC: { path: string; name: string; heading: RegExp }[] = [
   { path: "/", name: "landing", heading: /A private dollar account/ },
   { path: "/backing", name: "backing", heading: /Is every private dollar here/ },
   { path: "/examine", name: "examine", heading: /Exactly the records a case names/ },
+  { path: "/brand", name: "brand", heading: /The Kinko brand kit/ },
   { path: "/checkout", name: "checkout-empty", heading: /checkout link is incomplete/ },
   { path: "/gift", name: "gift-empty", heading: /card link is incomplete/ },
   {

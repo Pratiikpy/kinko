@@ -176,6 +176,10 @@ export default function Backing() {
   const circulating =
     mnRead.status === "ready" ? mnRead.value : rep ? rep.kusdMinted - rep.kusdBurned : undefined;
   const independent = ethRead.status === "ready" && mnRead.status === "ready";
+  // Until this browser's own reads finish, no verdict is shown: a report that arrives first, or a
+  // read still in flight, is not a finding.
+  const reading =
+    !vaultAccountDisagrees && (ethRead.status === "loading" || mnRead.status === "loading");
   const verdict =
     vaultHeld === undefined || circulating === undefined
       ? "unknown"
@@ -216,7 +220,9 @@ export default function Backing() {
 
       <Card className="mb-6">
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-          {verdict === "backed" ? (
+          {reading ? (
+            <RefreshCw aria-hidden className="h-10 w-10 animate-spin text-ink-3" />
+          ) : verdict === "backed" ? (
             <CheckCircle2 aria-hidden className="h-10 w-10 text-ok" />
           ) : verdict === "short" ? (
             <CircleAlert aria-hidden className="h-10 w-10 text-bad" />
@@ -225,29 +231,36 @@ export default function Backing() {
           )}
           <div className="min-w-0 sm:flex-1">
             <p className="font-display text-2xl text-ink">
-              {verdict === "backed"
-                ? independent
-                  ? "Fully backed"
-                  : "Fully backed, by the relayer's report"
-                : verdict === "short"
-                  ? "The vault holds less than is in circulation"
-                  : vaultAccountDisagrees
-                    ? "The vault account does not match"
-                    : "Cannot be verified right now"}
+              {reading
+                ? "Reading both chains…"
+                : verdict === "backed"
+                  ? independent
+                    ? "Fully backed"
+                    : "Fully backed, by the relayer's report"
+                  : verdict === "short"
+                    ? "The vault holds less than is in circulation"
+                    : vaultAccountDisagrees
+                      ? "The vault account does not match"
+                      : "Cannot be verified right now"}
             </p>
             <p className="mt-1 text-sm text-ink-2">
-              {vaultAccountDisagrees
-                ? "The Ethereum account this app was given is not the account the Midnight vault holds its USDC in, so its balance says nothing about the KUSD. Nothing is assumed in its place."
-                : verdict === "unknown"
-                  ? "One of the two figures could not be read. Nothing is assumed in its place."
-                  : independent
-                    ? INDEXER_RELAYED
-                      ? "Both figures were read by this browser: Ethereum's from a public node, Midnight's through this site's relay to a Midnight indexer. To rule the site out, run the commands below."
-                      : "Both figures were read by this browser directly from the two chains."
-                    : "At least one figure comes from the relayer's report, because this browser could not read that chain directly."}
+              {reading
+                ? "This browser is reading the vault's USDC on Ethereum and the KUSD supply on Midnight. The verdict appears when both answer."
+                : vaultAccountDisagrees
+                  ? "The Ethereum account this app was given is not the account the Midnight vault holds its USDC in, so its balance says nothing about the KUSD. Nothing is assumed in its place."
+                  : verdict === "unknown"
+                    ? "One of the two figures could not be read. Nothing is assumed in its place."
+                    : independent
+                      ? INDEXER_RELAYED
+                        ? "Both figures were read by this browser: Ethereum's from a public node, Midnight's through this site's relay to a Midnight indexer. To rule the site out, run the commands below."
+                        : "Both figures were read by this browser directly from the two chains."
+                      : "At least one figure comes from the relayer's report, because this browser could not read that chain directly."}
             </p>
           </div>
-          {verdict !== "unknown" && vaultHeld !== undefined && circulating !== undefined ? (
+          {!reading &&
+          verdict !== "unknown" &&
+          vaultHeld !== undefined &&
+          circulating !== undefined ? (
             <Badge tone={verdict === "backed" ? "ok" : "bad"}>
               {circulating === 0n
                 ? "Nothing in circulation"

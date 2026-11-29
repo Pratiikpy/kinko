@@ -12,6 +12,7 @@
 <p align="center">
   <b><a href="https://kinko.knole.me">Live app</a></b> ·
   <b><a href="docs/deck/kinko-deck.pdf">Slide deck (PDF)</a></b> ·
+  <b><a href="https://kinko.knole.me/brand">Brand kit</a></b> ·
   <b><a href="#how-judges-can-test-it">How judges can test it</a></b> ·
   <b><a href="#live-contracts-on-midnight-preprod">Deployed contracts</a></b> ·
   <b><a href="#how-it-works">Architecture</a></b> ·
