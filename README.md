@@ -11,6 +11,7 @@
 
 <p align="center">
   <b><a href="https://kinko.knole.me">Live app</a></b> ·
+  <b><a href="https://youtu.be/tHIQF3T4UVE">Demo video</a></b> ·
   <b><a href="docs/deck/kinko-deck.pdf">Slide deck (PDF)</a></b> ·
   <b><a href="https://kinko.knole.me/brand">Brand kit</a></b> ·
   <b><a href="https://congruous-neighbor-289.notion.site/Kinko-private-dollars-counted-in-public-427dfbac05cc81ed835fe2ddfd470261">Judging criteria, mapped</a></b> ·
