@@ -184,3 +184,10 @@ export const USDC_DECIMALS = 6;
 
 /** Kinko's public source code, Apache-2.0. */
 export const SOURCE_URL = "https://github.com/Pratiikpy/kinko";
+
+/**
+ * A receipt proof for one real payment on this deployment, offered on the Verify page so a visitor
+ * can watch a check run without first being sent a proof. It carries that one test payment's
+ * terms and nothing else. Unset, the page offers no sample.
+ */
+export const SAMPLE_RECEIPT = clean(env.VITE_SAMPLE_RECEIPT)?.replace(/^.*#/, "");

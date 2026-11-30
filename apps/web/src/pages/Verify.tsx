@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 import {
+  Button,
   Card,
   Copyable,
   Notice,
@@ -13,6 +14,7 @@ import {
   TextField,
 } from "../components/ui.tsx";
 import { useAsync } from "../hooks/useAsync.ts";
+import { NETWORK_ID, SAMPLE_RECEIPT } from "../lib/config.ts";
 import { formatAmount } from "../lib/format.ts";
 import { readerFor } from "../lib/midnight/providers.ts";
 import { invoiceView, readPayLedger, receiptExists } from "../lib/pay.ts";
@@ -64,6 +66,21 @@ export default function Verify() {
               : null
           }
         />
+        {!text.trim() && SAMPLE_RECEIPT ? (
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setText(SAMPLE_RECEIPT ?? "");
+              }}
+            >
+              Check a sample receipt
+            </Button>
+            <p className="text-sm text-ink-2">
+              A real payment made on {NETWORK_ID}, checked against the chain from your browser.
+            </p>
+          </div>
+        ) : null}
         {proof ? (
           <div className="mt-6 space-y-4">
             <div>
