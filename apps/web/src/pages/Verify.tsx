@@ -18,8 +18,11 @@ import { NETWORK_ID, SAMPLE_RECEIPT } from "../lib/config.ts";
 import { formatAmount } from "../lib/format.ts";
 import { readerFor } from "../lib/midnight/providers.ts";
 import { invoiceView, readPayLedger, receiptExists } from "../lib/pay.ts";
-import { claimedBy, decodeReceiptProof } from "../lib/receipts.ts";
+import { claimedBy, decodeReceiptProof, encodeReceiptProof } from "../lib/receipts.ts";
 import { useAccount } from "../state/account.tsx";
+
+/** One cent, in KUSD base units (six decimals). */
+const ONE_CENT = 10_000n;
 
 export default function Verify() {
   const { hash } = useLocation();
@@ -119,6 +122,27 @@ export default function Verify() {
                 </div>
               </div>
             )}
+            {result.status === "ready" && result.value.onChain ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setText(
+                      encodeReceiptProof({
+                        ...proof,
+                        terms: { ...proof.terms, amount: proof.terms.amount + ONE_CENT },
+                      }),
+                    );
+                  }}
+                >
+                  Try to cheat: add one cent
+                </Button>
+                <p className="text-sm text-ink-2">
+                  Changes the amount in this proof and checks it again. A receipt cannot be edited
+                  into another payment.
+                </p>
+              </div>
+            ) : null}
             {result.status === "ready" ? (
               <div className="flex flex-wrap gap-2">
                 <Copyable value={result.value.receipt} label="Receipt" />
