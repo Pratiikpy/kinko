@@ -49,6 +49,8 @@ Built for the [Midnight Buildathon](https://app.akindo.io/) on Midnight's Night 
 
 **Open it at [kinko.knole.me](https://kinko.knole.me).** It is the preprod build, with its backend, relayer, fee sponsor, snapshot service and proof server behind it. The Backing, Examine, Verify and Docs pages and the guided tour need no wallet; a gift or PIN card pays there with no wallet at all; everything else needs a Midnight wallet such as 1AM on preprod. The site is served from the developer's machine through a Cloudflare tunnel, so it answers while that machine is on (see [Limits](#limits-stated-plainly)).
 
+**One minute, no wallet.** Open [kinko.knole.me/verify](https://kinko.knole.me/verify) and press "Check a sample receipt": your browser recomputes a real $2.50 payment's receipt and finds it on preprod (`settle_invoice`, block 3,639,843, transaction `c3d272df…6417`). Then press "Try to cheat: add one cent": the altered receipt is not on the ledger and the check fails. Then [kinko.knole.me/backing](https://kinko.knole.me/backing) reads the USDC in the vault on Sepolia against the KUSD in circulation on Midnight.
+
 The pitch deck is in [`docs/deck/kinko-deck.pdf`](docs/deck/kinko-deck.pdf) (13 slides; the same deck as a web page in [`docs/deck/kinko-deck.html`](docs/deck/kinko-deck.html)).
 
 What you can verify without our server:
@@ -237,6 +239,8 @@ Private stablecoin payments are not new, and Kinko does not claim to be the firs
 ## Who it is for, and who pays
 
 **Who uses it:** a business that pays contractors and staff from one file without publishing a payroll; a freelancer who shares a `@tag` or a payment link so income from one client never reveals income from another; an examiner (an accountant or regulator) who sees only the records named in a case, after two of three keyholders approve, each checked against its on-chain anchor.
+
+**Demand borrowed from proven products.** Each feature copies one people already pay for or use at scale: invoices (Stripe Invoicing), crypto payroll (Deel, Rise), pay by name (Cash App `$cashtags`), gift cards (Bitrefill), private transfers (Railgun) and reserve proofs (exchanges after FTX). That shows the demand exists elsewhere; it is not evidence that anyone wants Kinko's version.
 
 **Who pays: hypotheses, nothing sold yet.** There is no revenue, no pilot and no paying user.
 
